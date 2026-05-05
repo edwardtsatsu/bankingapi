@@ -194,7 +194,7 @@ All variables live in `.env` (git-ignored). Never commit this file.
 - An account can only be closed when its balance is exactly zero.
 - The transaction PIN must be set before any financial operation can be performed.
 - Initial deposit on account creation is optional (defaults to zero) and does not require a PIN.
-- JWT access tokens expire after 24 hours. Refresh tokens are single-use but do not have a fixed expiry.
+- JWT access tokens expire after 5 minutes. Refresh tokens are single-use and expire after 7 days.
 - The default currency is GHS (Ghanaian Cedi). Any ISO 4217 three-letter code is accepted on account creation.
 - Rate limits per IP per minute: 5 login attempts, 3 registrations, 10 financial operations.
 
@@ -209,6 +209,7 @@ All responses use the same envelope:
 ```json
 {
   "success": true,
+  "code": "00",
   "message": "...",
   "data": { }
 }
@@ -219,6 +220,7 @@ Errors:
 ```json
 {
   "success": false,
+  "code": "422",
   "message": "Insufficient funds"
 }
 ```
@@ -292,7 +294,7 @@ curl -X POST http://localhost:8080/api/v1/auth/login \
 ```
 
 Response includes:
-- `token` — access token (24 h), sent as `Authorization: Bearer <token>`
+- `token` — access token (5 min), sent as `Authorization: Bearer <token>`
 - `refreshToken` — single-use token used to obtain a new access token
 
 ### Refresh
@@ -428,7 +430,7 @@ Tests use TestContainers — Docker must be running. No separate database setup 
 ./mvnw test
 ```
 
-**108 tests, 0 failures** across 6 categories:
+**109 tests, 0 failures** across 6 categories:
 
 | Package | Type | Tests | What is covered |
 |---|---|---|---|
@@ -503,6 +505,6 @@ src/
 - Cross-customer account access returns **403 Forbidden**, not 404, to prevent account enumeration
 - Balances are stored in **minor currency units** (e.g. pesewas for GHS) to avoid floating-point errors
 - All primary keys are **UUIDs** — sequential integer IDs are never exposed
-- Rate limits per IP per minute: 5 logins, 3 registrations, 10 financial operations → HTTP 429
+- Rate limits per IP per minute: 5 logins, 3 registrations, 10 token refreshes, 10 financial operations → HTTP 429
 - HTTP security headers on every response: `HSTS`, `X-Frame-Options: DENY`, `Content-Security-Policy: default-src 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`
 - The `.env` file is git-ignored — commit `.env.example` with safe placeholder values instead
