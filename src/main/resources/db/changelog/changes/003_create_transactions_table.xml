@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003_create_transactions" author="banking">
+        <createTable tableName="transactions">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_transactions"/>
+            </column>
+            <column name="account_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="balance_after" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency" type="VARCHAR(3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference" type="VARCHAR(50)">
+                <constraints unique="true" uniqueConstraintName="uq_transactions_reference"/>
+            </column>
+            <column name="transfer_reference" type="VARCHAR(50)"/>
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                constraintName="fk_transactions_account_id"
+                baseTableName="transactions"
+                baseColumnNames="account_id"
+                referencedTableName="accounts"
+                referencedColumnNames="id"
+                onDelete="RESTRICT"
+                onUpdate="RESTRICT"/>
+
+        <createIndex indexName="idx_transactions_account_id" tableName="transactions">
+            <column name="account_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_transactions_created_at" tableName="transactions">
+            <column name="created_at"/>
+        </createIndex>
+
+        <createIndex indexName="idx_transactions_reference" tableName="transactions">
+            <column name="reference"/>
+        </createIndex>
+
+        <createIndex indexName="idx_transactions_transfer_reference" tableName="transactions">
+            <column name="transfer_reference"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

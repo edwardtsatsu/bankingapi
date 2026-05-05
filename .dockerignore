@@ -1,0 +1,15 @@
+target/
+.env
+.env.*
+!.env.example
+.git/
+.gitignore
+*.md
+.idea/
+*.iml
+.mvn/
+mvnw
+mvnw.cmd
+compose.yaml
+Dockerfile
+.dockerignore

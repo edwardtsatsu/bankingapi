@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004_add_transfer_reference" author="banking">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="transactions" columnName="transfer_reference"/></not>
+        </preConditions>
+        <addColumn tableName="transactions">
+            <column name="transfer_reference" type="VARCHAR(50)"/>
+        </addColumn>
+        <createIndex indexName="idx_transactions_transfer_reference" tableName="transactions">
+            <column name="transfer_reference"/>
+        </createIndex>
+        <rollback>
+            <dropIndex tableName="transactions" indexName="idx_transactions_transfer_reference"/>
+            <dropColumn tableName="transactions" columnName="transfer_reference"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

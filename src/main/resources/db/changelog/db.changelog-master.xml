@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="db/changelog/changes/001_create_customers_table.xml"/>
+    <include file="db/changelog/changes/002_create_accounts_table.xml"/>
+    <include file="db/changelog/changes/003_create_transactions_table.xml"/>
+    <include file="db/changelog/changes/004_add_transfer_reference_to_transactions.xml"/>
+    <include file="db/changelog/changes/005_create_refresh_tokens.xml"/>
+    <include file="db/changelog/changes/006_create_audit_logs.xml"/>
+    <include file="db/changelog/changes/007_create_idempotency_keys.xml"/>
+    <include file="db/changelog/changes/008_create_outbox_events.xml"/>
+
+</databaseChangeLog>
